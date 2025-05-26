@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
+//フォーム入力ページを表示する
+use App\Http\Controllers\ContactController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -13,6 +15,15 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
+/*Route::get('/', function () {
     return view('welcome');
-});
+});*/
+
+//フォーム入力ページを表示する
+Route::get('/', [ContactController::class, 'index']);
+
+//「送信ボタンクリック」⇒「confirmアクション」が実行されるようルーティング
+Route::post('/contacts/confirm', [ContactController::class, 'confirm']);
+
+//「(入力内容確認ページの)送信ボタンクリック」⇒「storeアクション」が実行されるようルーティング
+Route::post('/contacts', [ContactController::class, 'store']);
